@@ -89,6 +89,7 @@ Project ─┬─ Requirement (code, module, contextId, seq)
 6. 单字符介词（对/把/将/按…）**不能无脑切**："受助**对**象"会被切成"象"。所以 `afterAny/afterAnyChars` 里都加了 `looksLikeEntity()` 守卫：切完必须仍以业务后缀结尾。
 7. `Map.of` 最多 10 对、方法参数最多 255 槽——曾因为这两点各挂过一次编译，长 map 用 `Map.ofEntries`，构造 JSON 用 `LinkedHashMap` 逐个 put。
 8. OpenAPI 里 `path + method` 重复会**静默覆盖**接口，所以 `ContractService` 里有冲突检测，冲突时追加 `-{seq}` 后缀。改生成逻辑时别把这段删掉。
+9. **派生 delete 方法必须显式加 `@Transactional`**（`AiCandidateRepository.deleteByProjectIdAndStatusAndKind`）。不加也能跑——直到某一轮真的删到行，就抛 `No EntityManager with actual transaction available`，然后被降级逻辑吞掉，表现为"流程日志里多一行失败但结果又对了"。这类"只在有数据时才炸"的坑最难查。
 
 ## 6. 加功能的推荐路径
 

@@ -192,6 +192,7 @@ pre.code .s { color: #9fc9a8; }
 /* 时间线日志 */
 .logbox { background: #1c2a35; border-radius: 4px; padding: 12px 14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.8; color: #cfd8e0; max-height: 260px; overflow: auto; white-space: pre-wrap; }
 .logbox .hl { color: #e8c07a; }
+.logbox span { display: block; }
 .logbox .ok { color: #8fc6a4; }
 
 /* 图 */

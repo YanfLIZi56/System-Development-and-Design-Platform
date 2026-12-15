@@ -49,7 +49,11 @@ async function load() {
 onMounted(load)
 
 const pending = computed(() => candidates.value.filter(c => c.status === 'PENDING'))
-const list = computed(() => filterKind.value === 'ALL' ? candidates.value : candidates.value.filter(c => c.kind === filterKind.value))
+const list = computed(() => {
+  const arr = filterKind.value === 'ALL' ? candidates.value : candidates.value.filter(c => c.kind === filterKind.value)
+  // 待确认的排在最前，已处理的沉底——一眼看到还有多少要裁决
+  return [...arr].sort((a, b) => (a.status === 'PENDING' ? 0 : 1) - (b.status === 'PENDING' ? 0 : 1))
+})
 const kindLabel = { REQUIREMENT: '需求', CONTEXT: '上下文', AGGREGATE: '聚合', USE_CASE: '用例' }
 
 function parsed(c) {
