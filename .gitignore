@@ -1,0 +1,15 @@
+# 构建产物
+backend/target/
+frontend/node_modules/
+frontend/dist/
+backend/data/
+
+# 前端构建产物会被 vite 直接写进后端 static，仓库里保留（方便 clone 即跑）
+!backend/src/main/resources/static/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+npm-debug.log*
